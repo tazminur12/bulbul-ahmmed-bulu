@@ -289,6 +289,25 @@
     if (e.key === 'ArrowRight') show(at + 1);
   });
 
+  /* ---------- এলাকার মানুষের কথা ---------- */
+  const starts = $$('.ask').map(a => a.dataset.start);
+  $$('.ask').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    form.topic.value = a.dataset.topic;
+    if (!form.msg.value.trim() || starts.includes(form.msg.value)) form.msg.value = a.dataset.start;
+    $('#motamot').scrollIntoView();
+    form.msg.focus({ preventScroll: true });
+    form.msg.setSelectionRange(form.msg.value.length, form.msg.value.length);
+  }));
+  const voices = (C.voices || []).filter(v => v && v.text && v.name);
+  voices.forEach(v => {
+    const f = document.createElement('figure'), q = document.createElement('blockquote'), c = document.createElement('figcaption');
+    q.className = 'font-text text-2xl leading-relaxed'; q.textContent = `“${v.text}”`;
+    c.className = 'mt-4 text-lg font-bold'; c.textContent = v.who ? `${v.name}, ${v.who}` : v.name;
+    f.append(q, c); $('#voices').append(f);
+  });
+  $('#voices').hidden = !voices.length;
+
   /* ---------- সাইট শেয়ার ---------- */
   $('#siteShare').addEventListener('click', async () => {
     const url = location.href.split('#')[0];

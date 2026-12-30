@@ -220,6 +220,24 @@
   </div>
 </section>
 
+<!-- ================= এলাকার মানুষের কথা ================= -->
+<section id="kotha" class="on-light bg-mist">
+  <div class="wrap py-20 lg:py-32">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+      <h2 class="h-sec">এলাকার মানুষের কথা</h2>
+      <p class="max-w-[42ch] font-text text-xl leading-relaxed">যাঁর কাজ, সমস্যাটা তিনিই সবচেয়ে ভালো জানেন। তাই আগে প্রশ্ন করছি, আপনি উত্তর দিন।</p>
+    </div>
+    <ul class="bubbles mt-12 lg:mt-16">
+      <li class="bubble bg-field text-white"><h3 class="text-xl font-bold">কৃষক</h3><p class="mt-2 font-text text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.5]">সার, বীজ বা সেচ নিয়ে এ মৌসুমে কোথায় আটকে যাচ্ছেন?</p><a class="ask mt-5 inline-flex min-h-[44px] items-center border-b-2 border-current pt-1 text-lg font-bold" href="#motamot" data-topic="কৃষি ও পশুপালন" data-start="আমি একজন কৃষক। ">উত্তর দিন<span class="sr-only">, কৃষক</span></a></li>
+      <li class="bubble bg-sun text-field-deep"><h3 class="text-xl font-bold">শিক্ষক</h3><p class="mt-2 font-text text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.5]">স্কুলে ছেলেমেয়েদের ধরে রাখতে পরিষদ কী করতে পারে?</p><a class="ask mt-5 inline-flex min-h-[44px] items-center border-b-2 border-current pt-1 text-lg font-bold" href="#motamot" data-topic="শিক্ষা ও খেলাধুলা" data-start="আমি একজন শিক্ষক। ">উত্তর দিন<span class="sr-only">, শিক্ষক</span></a></li>
+      <li class="bubble bg-white text-field-deep"><h3 class="text-xl font-bold">তরুণ</h3><p class="mt-2 font-text text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.5]">খেলার মাঠ, কাজ শেখা, নাকি অন্য কিছু: আপনার আগে কী দরকার?</p><a class="ask mt-5 inline-flex min-h-[44px] items-center border-b-2 border-current pt-1 text-lg font-bold" href="#motamot" data-topic="শিক্ষা ও খেলাধুলা" data-start="আমি একজন তরুণ। ">উত্তর দিন<span class="sr-only">, তরুণ</span></a></li>
+      <li class="bubble bg-henna text-white"><h3 class="text-xl font-bold">নারী</h3><p class="mt-2 font-text text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.5]">পথে, বাজারে বা পরিষদে গেলে কোন অসুবিধাটা সবচেয়ে বেশি হয়?</p><a class="ask mt-5 inline-flex min-h-[44px] items-center border-b-2 border-current pt-1 text-lg font-bold" href="#motamot" data-topic="নিরাপত্তা" data-start="আমি একজন নারী ভোটার। ">উত্তর দিন<span class="sr-only">, নারী</span></a></li>
+    </ul>
+    <!-- config.js-এ আসল মন্তব্য দিলে এখানে দেখাবে -->
+    <div id="voices" hidden class="mt-20 grid gap-x-16 gap-y-12 md:grid-cols-2"></div>
+  </div>
+</section>
+
 <!-- ================= ভোটের দিন ================= -->
 <section id="voter-din" class="on-light bg-white">
   <div class="wrap grid items-center gap-14 py-20 lg:grid-cols-[.8fr_1.2fr] lg:gap-24 lg:py-32">
