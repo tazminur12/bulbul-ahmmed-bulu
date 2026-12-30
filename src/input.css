@@ -121,6 +121,13 @@
 @media (max-width: 767px) { .bubble:nth-child(odd) { margin-right: 1.5rem; } .bubble:nth-child(even) { margin-left: 1.5rem; } }
 @media (min-width: 768px) { .bubbles { grid-template-columns: 1.15fr 1fr; gap: 3.5rem 2.5rem; } .bubble { padding: 2.5rem 2.5rem 2rem; } .bubble:nth-child(even) { translate: 0 2.5rem; } .bubbles { padding-bottom: 3.5rem; } }
 
+/* ---------- ডাউনলোড ---------- */
+.files { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.25rem; align-items: start; }
+.files li:nth-child(3) { grid-column: 1 / -1; }
+@media (min-width: 900px) { .files { display: flex; gap: 2.5rem; } .files li { flex: var(--ar) 1 0; min-width: 0; } .files li:nth-child(-n+2) { min-width: 13.5rem; } }
+.has-photo { cursor: grab; }
+.has-photo:active { cursor: grabbing; }
+
 /* পুরনো ব্রাউজারে মেনু */
 .menu[hidden] { display: none; }
 [hidden] { display: none !important; }

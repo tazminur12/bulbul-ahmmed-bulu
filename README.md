@@ -8,3 +8,4 @@
 - Tailwind ক্লাস বদলালে আবার বিল্ড করুন:
   `npx tailwindcss@3 -c tailwind.config.js -i src/input.css -o assets/css/style.css --minify`
 - সভার ছবি: `assets/img/gallery/` (`-s` লেখা ফাইলগুলো মোবাইলের ছোট কপি)। `assets/img/picture/` মূল ছবি, হোস্টিংয়ে তোলার দরকার নেই।
+- লিফলেট ও কভারের ডিজাইন: `src/print/`, তৈরি ফাইল: `assets/download/`। মার্কা বা ঠিকানা বদলালে এগুলো আবার বানাতে হবে।

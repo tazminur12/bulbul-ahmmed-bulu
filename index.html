@@ -48,6 +48,7 @@
     <a class="block border-b border-white/10 py-3 text-2xl font-bold text-white" href="#protishruti">প্রতিশ্রুতি</a>
     <a class="block border-b border-white/10 py-3 text-2xl font-bold text-white" href="#voter-din">ভোটের দিন</a>
     <a class="block border-b border-white/10 py-3 text-2xl font-bold text-white" href="#motamot">মতামত দিন</a>
+    <a class="block border-b border-white/10 py-3 text-2xl font-bold text-white" href="#download">ডাউনলোড</a>
     <a class="block py-3 text-2xl font-bold text-sun" href="#card">সমর্থন কার্ড বানান</a>
   </nav>
 </header>
@@ -155,7 +156,7 @@
       <div>
         <h2 class="h-sec">পত্রিকার পাতায়, পোস্টারে</h2>
         <p class="mt-5 max-w-[42ch] font-text text-xl leading-relaxed text-leaf">২৭ ডিসেম্বরের মতবিনিময় সভার খবর ছেপেছে দৈনিক জয়সাগর, ২৮ ডিসেম্বর ২০২৬। ছবিতে চাপ দিলে পুরোটা পড়া যাবে।</p>
-        <a class="btn-sun mt-8" href="assets/img/gallery/poster.jpg" download="bulu-poster.jpg">পোস্টার নামিয়ে নিন</a>
+        <a class="btn-sun mt-8" href="#download">পোস্টার ও লিফলেট নামান</a>
       </div>
       <div class="papers flex items-start justify-center gap-5 sm:gap-8">
         <a class="shot paper" href="assets/img/gallery/news.webp" data-cap="দৈনিক জয়সাগর, ২৮ ডিসেম্বর ২০২৬"><img class="w-full" src="assets/img/gallery/news.webp" srcset="assets/img/gallery/news-s.webp 800w, assets/img/gallery/news.webp 1360w" sizes="(min-width:1024px) 22rem, 45vw" width="1360" height="1800" loading="lazy" alt="দৈনিক জয়সাগর পত্রিকায় বুলবুল আহম্মেদ বুলুর মতবিনিময় সভার খবর"></a>
@@ -265,11 +266,19 @@
 <section id="card" class="overflow-hidden bg-field text-white">
   <div class="wrap grid items-center gap-14 py-20 lg:grid-cols-2 lg:gap-20 lg:py-32">
     <div>
-      <h2 class="h-sec">আপনার নামে সমর্থন কার্ড</h2>
-      <p class="mt-4 max-w-[44ch] font-text text-xl leading-relaxed text-leaf">নাম লিখুন, ওয়ার্ড বাছুন, তারপর ছবিটা নামিয়ে ফেসবুক বা হোয়াটসঅ্যাপে দিন। আপনার নাম কোথাও জমা হয় না।</p>
+      <h2 class="h-sec">আপনার ছবি দিয়ে সমর্থন কার্ড</h2>
+      <p class="mt-4 max-w-[44ch] font-text text-xl leading-relaxed text-leaf">নাম লিখুন, চাইলে নিজের ছবি দিন, তারপর কার্ড নামিয়ে ফেসবুক বা হোয়াটসঅ্যাপে শেয়ার করুন। নাম ও ছবি আপনার ফোনেই থাকে, কোথাও জমা হয় না।</p>
       <div class="mt-8 grid max-w-lg gap-5 sm:grid-cols-[1.5fr_1fr]">
         <label class="block"><span class="mb-2 block text-lg font-semibold">আপনার নাম</span><input id="cName" class="field-in" maxlength="40" autocomplete="name" placeholder="পুরো নাম"></label>
         <label class="block"><span class="mb-2 block text-lg font-semibold">ওয়ার্ড</span><select id="cWard" class="field-in" data-wards><option value="">বাছুন</option></select></label>
+      </div>
+      <div class="mt-5 max-w-lg">
+        <input id="cPhoto" type="file" accept="image/*" class="peer sr-only">
+        <label for="cPhoto" id="cPhotoL" class="btn-line w-full cursor-pointer border-dashed peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sun">নিজের ছবি দিন</label>
+        <div id="cTools" hidden class="mt-4">
+          <label class="flex items-center gap-4 text-lg font-semibold"><span class="shrink-0">ছোট-বড়</span><input id="cZoom" type="range" min="1" max="3" step="0.01" value="1" class="h-11 w-full accent-sun"></label>
+          <div class="flex flex-wrap items-center justify-between gap-x-4"><p class="text-lg text-leaf">কার্ডে ছবিটি টেনে ঠিক জায়গায় বসান।</p><button id="cClear" class="min-h-[44px] text-lg font-bold underline underline-offset-4 hover:text-sun">ছবি বাদ দিন</button></div>
+        </div>
       </div>
       <div class="mt-7 flex flex-wrap gap-3">
         <button id="cSave" class="btn-sun">কার্ড নামান</button>
@@ -280,6 +289,19 @@
     <div id="tiltBox" class="flex justify-center">
       <canvas id="cv" width="1080" height="1350" class="tilt h-auto w-full max-w-[440px] shadow-2xl" role="img" aria-label="সমর্থন কার্ডের নমুনা"></canvas>
     </div>
+  </div>
+</section>
+
+<!-- ================= ডাউনলোড ================= -->
+<section id="download" class="on-light bg-white">
+  <div class="wrap py-20 lg:py-32">
+    <h2 class="h-sec">ডাউনলোড কর্নার</h2>
+    <p class="mt-4 max-w-[46ch] font-text text-xl leading-relaxed">পোস্টার শেয়ার করুন, লিফলেট ছাপিয়ে হাতে হাতে দিন, আর নিজের ফেসবুকে কভার বসান।</p>
+    <ul class="files mt-10 lg:mt-14">
+      <li style="--ar:.737"><a class="group block" href="assets/img/gallery/poster.jpg" download="bulu-poster.jpg"><img class="w-full shadow-xl transition duration-300 group-hover:-translate-y-1.5" src="assets/img/gallery/poster-s.webp" width="800" height="1086" loading="lazy" alt="নির্বাচনী পোস্টারের নমুনা"><span class="mt-4 block text-2xl font-bold">পোস্টার</span><span class="mt-1 block text-lg text-field">ফেসবুক ও হোয়াটসঅ্যাপে দেওয়ার ছবি, JPG</span><span class="mt-3 inline-flex min-h-[44px] items-center border-b-2 border-henna pt-1 text-lg font-bold group-hover:text-henna">নামিয়ে নিন</span></a></li>
+      <li style="--ar:.706"><a class="group block" href="assets/download/bulu-leaflet.pdf" download="bulu-leaflet.pdf"><img class="w-full shadow-xl transition duration-300 group-hover:-translate-y-1.5" src="assets/download/leaflet-s.webp" width="700" height="991" loading="lazy" alt="লিফলেটের সামনের পাতার নমুনা"><span class="mt-4 block text-2xl font-bold">লিফলেট</span><span class="mt-1 block text-lg text-field">ছাপার জন্য A5, দুই পাতা, PDF</span><span class="mt-3 inline-flex min-h-[44px] items-center border-b-2 border-henna pt-1 text-lg font-bold group-hover:text-henna">নামিয়ে নিন</span></a></li>
+      <li style="--ar:2.628"><a class="group block" href="assets/download/bulu-facebook-cover.png" download="bulu-facebook-cover.png"><img class="w-full shadow-xl transition duration-300 group-hover:-translate-y-1.5" src="assets/download/cover-s.webp" width="1100" height="419" loading="lazy" alt="ফেসবুক কভারের নমুনা"><span class="mt-4 block text-2xl font-bold">ফেসবুক কভার</span><span class="mt-1 block text-lg text-field">প্রোফাইল বা পেজের ওপরে দিন, PNG</span><span class="mt-3 inline-flex min-h-[44px] items-center border-b-2 border-henna pt-1 text-lg font-bold group-hover:text-henna">নামিয়ে নিন</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -315,6 +337,7 @@
     <div class="mt-9 flex flex-wrap gap-3">
       <button id="siteShare" class="btn bg-white text-henna hover:bg-sun hover:text-field-deep">সাইটের লিংক পাঠান</button>
       <a data-fb hidden class="btn-line" target="_blank" rel="noopener">ফেসবুক পেজ</a>
+      <a href="#download" class="btn-line">পোস্টার ও লিফলেট</a>
       <a href="#top" class="btn-line">ওপরে ফিরুন</a>
     </div>
     <p id="sMsg" class="mt-3 min-h-[1.75rem] text-lg" role="status"></p>

@@ -177,8 +177,20 @@
   const fit = (t, size, max, weight = 800) => {
     do { g.font = `${weight} ${size}px ${F}`; size -= 2; } while (g.measureText(t).width > max && size > 24);
   };
+  /* সমর্থকের ছবি: ব্রাউজারের ভেতরেই থাকে, কোথাও পাঠানো হয় না */
+  const cTools = $('#cTools'), cZoom = $('#cZoom'), cPhoto = $('#cPhoto'), cPhotoL = $('#cPhotoL');
+  const me = { x: 800, y: 655, r: 205 };
+  let pic = null, px = 0, py = 0;
+  const drawMe = () => {
+    const s = 2 * me.r / Math.min(pic.width, pic.height) * cZoom.value, w = pic.width * s, h = pic.height * s;
+    px = clamp(px, me.r - w / 2, w / 2 - me.r); py = clamp(py, me.r - h / 2, h / 2 - me.r);
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(me.x, me.y, me.r + 13, 0, 7); g.fill();
+    g.save(); g.beginPath(); g.arc(me.x, me.y, me.r, 0, 7); g.clip();
+    g.drawImage(pic, me.x + px - w / 2, me.y + py - h / 2, w, h);
+    g.restore();
+  };
   const draw = () => {
-    const W = 1080, H = 1350, cx = 540, cy = 555, R = 345;
+    const W = 1080, H = 1350, mid = 540, cx = pic ? 375 : 540, cy = 555, R = pic ? 315 : 345;
     g.fillStyle = '#0A3B2A'; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(255,255,255,.05)';
     for (let i = 0; i < 24; i++) {
@@ -193,17 +205,18 @@
       g.drawImage(face, cx - R, top, 2 * R, 2 * R * 1.4);
       g.restore();
     }
+    if (pic) drawMe();
     g.fillStyle = '#C9331A'; g.fillRect(0, 930, W, 420);
     g.textAlign = 'center'; g.fillStyle = '#fff';
     const name = cName.value.trim() || 'আপনার নাম';
-    fit('আমি আছি বুলুর সঙ্গে', 104, 960); g.fillText('আমি আছি বুলুর সঙ্গে', cx, 1056);
+    fit('আমি আছি বুলুর সঙ্গে', 104, 960); g.fillText('আমি আছি বুলুর সঙ্গে', mid, 1056);
     const who = name + (cWard.value ? `, ${bn(cWard.value)} নং ওয়ার্ড` : '');
-    g.fillStyle = '#FFD27A'; fit(who, 62, 960, 700); g.fillText(who, cx, 1154);
+    g.fillStyle = '#FFD27A'; fit(who, 62, 960, 700); g.fillText(who, mid, 1154);
     g.fillStyle = '#fff';
     const l1 = 'বুলবুল আহম্মেদ বুলু, চেয়ারম্যান পদপ্রার্থী, মোকামতলা সদর ইউনিয়ন';
-    fit(l1, 36, 960, 600); g.fillText(l1, cx, 1240);
+    fit(l1, 36, 960, 600); g.fillText(l1, mid, 1240);
     const l2 = (C.marka ? `মার্কা: ${C.marka}   ` : '') + 'ভোট ৪ ফেব্রুয়ারি';
-    fit(l2, 42, 960, 700); g.fillText(l2, cx, 1300);
+    fit(l2, 42, 960, 700); g.fillText(l2, mid, 1300);
     cv.setAttribute('aria-label', `সমর্থন কার্ড: আমি আছি বুলুর সঙ্গে। ${who}`);
   };
   let loading;
@@ -219,6 +232,43 @@
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); loadCard().catch(() => { cMsg.textContent = 'ছবি লোড হয়নি। পেজটি আবার খুলুন।'; }); } }, { rootMargin: '900px' }).observe(cv);
   cName.addEventListener('input', draw);
   cWard.addEventListener('change', draw);
+  const setPic = p => {
+    pic = p; px = py = 0; cZoom.value = 1;
+    cTools.hidden = !p; cv.classList.toggle('has-photo', !!p);
+    if (p) { cv.tabIndex = 0; cv.style.setProperty('--ry', '0deg'); cv.style.setProperty('--rx', '0deg'); } else cv.removeAttribute('tabindex');
+    cPhotoL.textContent = p ? 'অন্য ছবি দিন' : 'নিজের ছবি দিন';
+    draw();
+  };
+  cPhoto.addEventListener('change', async () => {
+    const f = cPhoto.files[0]; cPhoto.value = '';
+    if (!f) return;
+    const url = URL.createObjectURL(f), im = new Image();
+    try {
+      im.src = url; await im.decode();
+      const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, im.naturalWidth * k); c.height = Math.max(1, im.naturalHeight * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      setPic(c); cMsg.textContent = 'ছবি বসেছে।';
+    } catch { cMsg.textContent = 'এই ছবিটি খোলা যাচ্ছে না। অন্য একটি JPG বা PNG ছবি দিন।'; }
+    finally { URL.revokeObjectURL(url); }
+  });
+  cZoom.addEventListener('input', draw);
+  $('#cClear').addEventListener('click', () => { setPic(null); cMsg.textContent = 'ছবি বাদ দেওয়া হয়েছে।'; cPhoto.focus({ preventScroll: true }); });
+  const at2 = (x, y) => { const b = cv.getBoundingClientRect(); return [(x - b.left) * 1080 / b.width, (y - b.top) * 1350 / b.height]; };
+  const onMe = (x, y) => { const [a, b] = at2(x, y); return pic && Math.hypot(a - me.x, b - me.y) < me.r; };
+  let drag = null;
+  cv.addEventListener('touchstart', e => { if (e.touches.length === 1 && onMe(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault(); }, { passive: false });
+  cv.addEventListener('pointerdown', e => { if (onMe(e.clientX, e.clientY)) { drag = at2(e.clientX, e.clientY); cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener('pointermove', e => {
+    if (!drag || !pic) return;
+    const p = at2(e.clientX, e.clientY); px += p[0] - drag[0]; py += p[1] - drag[1]; drag = p; draw();
+  });
+  ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { drag = null; }));
+  cv.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key];
+    if (!d || !pic) return;
+    e.preventDefault(); px += d[0]; py += d[1]; draw();
+  });
   const cardBlob = async () => {
     if (!cName.value.trim()) { cMsg.textContent = 'আগে আপনার নাম লিখুন।'; cName.focus(); return null; }
     await loadCard(); draw();
@@ -240,6 +290,7 @@
   if (matchMedia('(hover: hover)').matches && !calm.matches) {
     const box = $('#tiltBox');
     box.addEventListener('pointermove', e => {
+      if (pic) return;
       const b = box.getBoundingClientRect();
       cv.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 14 + 'deg');
       cv.style.setProperty('--rx', (.5 - (e.clientY - b.top) / b.height) * 10 + 'deg');
