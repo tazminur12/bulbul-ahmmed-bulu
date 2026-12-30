@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 71px; -webkit-text-size-adjust: 100%; }
+  body { overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #F7A51C; outline-offset: 3px; }
+  .on-sun :focus-visible, .on-light :focus-visible { outline-color: #C9331A; }
+  ::selection { background: #F7A51C; color: #062A1E; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12; }
+  .h-sec { @apply font-display font-extrabold leading-[1.36] text-[clamp(2.3rem,5.2vw,4.5rem)]; font-stretch: 88%; }
+  .btn { @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md px-4 sm:px-6 pt-1 font-display text-lg font-bold transition duration-200 active:translate-y-px disabled:opacity-50; }
+  .btn-sun { @apply btn bg-sun text-field-deep hover:bg-white; }
+  .btn-green { @apply btn bg-field text-white hover:bg-henna; }
+  .btn-line { @apply btn border-2 border-current hover:bg-white hover:text-field-deep; }
+  select.field-in, input.field-in { height: 56px; }
+  .field-in { @apply w-full rounded-md border-2 border-field/25 bg-white px-4 py-3 font-display text-lg text-field-deep placeholder:text-field/60 focus:border-field focus:outline-none; }
+  .nav-a { @apply font-display text-lg font-medium text-white/90 transition hover:text-sun; }
+}
+
+/* ---------- হিরো ---------- */
+.hero { min-height: 100svh; isolation: isolate; }
+.rays {
+  position: absolute; z-index: -1; width: 240vmax; aspect-ratio: 1; left: 50%; top: 50%;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(rgb(255 255 255 / .045) 0 7.5deg, transparent 7.5deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 12%, transparent 46%); mask: radial-gradient(circle, #000 12%, transparent 46%);
+  animation: spin 160s linear infinite;
+}
+.name-1 { font-size: clamp(2.5rem, min(6vw, 10.5vh), 6rem); font-stretch: 90%; line-height: 1.25; }
+.name-2 { font-size: clamp(7.5rem, min(20vw, 33vh), 20rem); font-stretch: 100%; line-height: 1.12; letter-spacing: -.01em; margin-left: -.04em; }
+.mask.name-2 { padding-bottom: .2em; margin-bottom: -.06em; margin-top: -.2em; }
+.mask { display: block; overflow: hidden; overflow: clip; padding: .12em .05em .06em; margin: -.12em -.05em -.06em; }
+.mask > span { display: inline-block; animation: up 1.1s cubic-bezier(.16,1,.3,1) both; }
+.mask-2 > span { animation-delay: .18s; }
+
+/* ছবির অনুপাত ৫:৭; বৃত্তটা ছবির প্রস্থের সমান, মাথা বৃত্তের ওপরে বেরিয়ে থাকে */
+.figure { position: relative; width: var(--d); aspect-ratio: 1; margin-top: calc(var(--d) * .12); --d: min(84vw, 25rem); }
+.disc { position: absolute; inset: 0; border-radius: 50%; background: #F7A51C; animation: rise 1.4s cubic-bezier(.16,1,.3,1) both; }
+.disc::after { content: ""; position: absolute; inset: -5.5%; border: 2px solid rgb(247 165 28 / .4); border-radius: 50%; }
+.cutout { position: absolute; left: 0; right: 0; bottom: 0; height: 122%; overflow: hidden; border-radius: 0 0 calc(var(--d) / 2) calc(var(--d) / 2); }
+.cutout img { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; animation: rise-in 1.5s .15s cubic-bezier(.16,1,.3,1) both; }
+@media (min-width: 1024px) { .figure { --d: min(43vw, 66vh, 41rem); } }
+
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes up { from { transform: translateY(115%); } }
+@keyframes rise { from { transform: translateY(45%) scale(.55); opacity: 0; } }
+@keyframes rise-in { from { transform: translateY(70%); } }
+@keyframes fade { from { opacity: 0; transform: translateY(14px); } }
+.late { animation: fade .9s .55s cubic-bezier(.16,1,.3,1) both; }
+.later { animation: fade .9s .75s cubic-bezier(.16,1,.3,1) both; }
+
+/* ---------- শব্দে শব্দে আলো ---------- */
+.lit .w { opacity: .22; transition: opacity .35s; }
+.lit .w.on { opacity: 1; }
+
+/* ---------- দড়িতে ঝোলানো পোস্টার ---------- */
+.rail { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 3rem; }
+.rail::-webkit-scrollbar { display: none; }
+.line { display: flex; width: max-content; }
+.hang { position: relative; flex: none; width: min(82vw, 390px); scroll-snap-align: center; padding: 17px 5.5% 0; }
+.line > .hang { padding-inline: 16px; }
+.rope { position: absolute; left: 0; top: 0; width: 100%; height: 42px; overflow: visible; }
+.rope path { fill: none; stroke: #062A1E; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.poster { position: relative; transform-origin: 50% 0; transform: rotate(var(--r, 0deg)); background: #fff; height: 100%; box-shadow: 0 18px 30px -14px rgb(70 35 0 / .5); will-change: transform; }
+.poster::before, .poster::after { content: ""; position: absolute; top: -11px; width: 9px; height: 27px; border-radius: 2px; background: #C9331A; z-index: 1; }
+.poster::before { left: 27%; } .poster::after { right: 27%; }
+.pinned .stick { position: sticky; top: 0; height: 100vh; overflow: clip; display: flex; flex-direction: column; justify-content: center; }
+.pinned .rail { overflow: visible; padding-bottom: 0; }
+.pinned .line { will-change: transform; }
+
+/* ---------- স্ক্রলে ঢোকা ---------- */
+.js .wipe { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.16,1,.3,1); }
+.js .in .wipe { clip-path: inset(0); }
+.fact { position: relative; }
+.fact::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: #0A3B2A; transform-origin: left; transition: transform 1s cubic-bezier(.16,1,.3,1); }
+.js .facts:not(.in) .fact::before { transform: scaleX(0); }
+.fact:nth-child(2)::before { transition-delay: .08s; } .fact:nth-child(3)::before { transition-delay: .16s; } .fact:nth-child(4)::before { transition-delay: .24s; }
+
+.leaf-page { transform-origin: 50% 0; transition: transform 1.3s cubic-bezier(.3,1.5,.5,1); }
+.js .cal:not(.in) .leaf-page { transform: perspective(900px) rotateX(-75deg); }
+
+.tilt { transform: perspective(1100px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .3s ease-out; }
+
+/* ---------- ছবি ---------- */
+.lead { height: min(92svh, 62rem); min-height: 28rem; }
+.lead-img { width: 100%; height: 116%; max-width: none; object-fit: cover; will-change: transform; }
+.lead-shade { background: linear-gradient(to top, #062A1E 2%, rgb(6 42 30 / .72) 26%, transparent 60%); }
+.shots { display: grid; gap: 1.75rem; }
+.row { display: grid; gap: 1.75rem; }
+.shot { cursor: zoom-in; }
+.shot-in { display: block; overflow: hidden; }
+.shot-in img { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.shot-in:hover img { transform: scale(1.04); }
+.js .row figure .shot-in { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s cubic-bezier(.16,1,.3,1); }
+.js .row figure.in .shot-in { clip-path: inset(0); }
+.row figure:nth-child(2) .shot-in { transition-delay: .12s; }
+@media (min-width: 768px) { .row { display: flex; } .row figure { flex: var(--ar) 1 0; min-width: 0; } }
+@media (max-width: 767px) { .js .shots:not(.all) .extra { display: none; } }
+.paper { display: block; width: 47%; max-width: 22rem; rotate: -3deg; box-shadow: 0 24px 40px -16px rgb(0 0 0 / .7); transition: rotate .5s cubic-bezier(.16,1,.3,1); }
+.paper-2 { rotate: 2.5deg; margin-top: 2.5rem; }
+.paper:hover { rotate: 0deg; }
+.box { margin: auto; padding: 0; border: 0; background: #062A1E; width: fit-content; min-width: min(92vw, 34rem); max-width: 94vw; max-height: 96dvh; overflow: auto; }
+.box::backdrop { background: rgb(3 18 13 / .9); }
+.box img { display: block; margin: auto; max-width: 100%; max-height: calc(96dvh - 100px); width: auto; height: auto; }
+.box img.tall { max-height: none; width: min(94vw, 56rem); }
+.box > div { position: sticky; bottom: 0; background: #062A1E; }
+.box-b { min-height: 44px; padding: .25rem .9rem 0; border: 2px solid rgb(255 255 255 / .4); border-radius: 6px; font-weight: 700; }
+.box-b:hover { background: #F7A51C; border-color: #F7A51C; color: #062A1E; }
+
+/* পুরনো ব্রাউজারে মেনু */
+.menu[hidden] { display: none; }
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .wipe, .js .row figure .shot-in { clip-path: none; }
+  .js .facts:not(.in) .fact::before, .js .cal:not(.in) .leaf-page { transform: none; }
+  .lit .w { opacity: 1; }
+}
